@@ -35,7 +35,9 @@ export const getStaticPaths = async () => {
   
   // FILTER: Exclude explicit routes to avoid conflicts with other pages
   const filteredSlugs = slugs.filter((item) => 
-    item.slug !== "blog" && item.slug !== "resume" && item.slug !== "experience"
+    item.slug !== "blog" && item.slug !== "resume" && item.slug !== "experience" &&
+    // /portfolio is reserved for the redirect from the old site address
+    item.slug !== "portfolio"
   );
 
   const paths = filteredSlugs.map((item) => ({
